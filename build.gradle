@@ -1,0 +1,70 @@
+group 'Serenity_POM'
+version '1.0'
+
+apply plugin: 'java'
+apply plugin: 'groovy'
+apply plugin: 'java-library'
+apply plugin: "net.serenity-bdd.serenity-gradle-plugin"
+
+def versionSerenity = '4.0.19'
+def versionCucumber = '7.6.0'
+def versionApachePoi='5.3.0'
+
+repositories {
+    mavenCentral()
+}
+
+buildscript {
+    repositories {
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+    }
+    dependencies {
+        classpath "net.serenity-bdd:serenity-gradle-plugin:4.0.19"
+    }
+}
+
+dependencies {
+
+    implementation "net.serenity-bdd:serenity-core:${versionSerenity}"
+    implementation "net.serenity-bdd:serenity-junit:${versionSerenity}"
+    implementation "net.serenity-bdd:serenity-ensure:${versionSerenity}"
+    implementation "net.serenity-bdd:serenity-cucumber:${versionSerenity}"
+    implementation "net.serenity-bdd:serenity-screenplay:${versionSerenity}"
+    implementation "net.serenity-bdd:serenity-report-resources:${versionSerenity}"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:${versionSerenity}"
+
+    implementation "org.apache.poi:poi:${versionApachePoi}"
+    implementation "io.cucumber:datatable:${versionCucumber}"
+    testImplementation "io.cucumber:cucumber-junit:${versionCucumber}"
+
+    compileOnly 'org.projectlombok:lombok:1.18.34'
+    annotationProcessor 'org.projectlombok:lombok:1.18.34'
+
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'org.testng:testng:7.10.2'
+    implementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.3'
+
+    implementation group: 'org.slf4j', name: 'slf4j-api', version: '2.0.13'
+    implementation group: 'org.slf4j', name: 'slf4j-simple', version: '2.0.13'
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-core', version: '2.23.1'
+
+    implementation 'io.github.bonigarcia:webdrivermanager:5.9.2'
+    implementation 'com.github.javafaker:javafaker:1.0.2'
+
+    implementation group: 'org.assertj', name: 'assertj-core', version: '3.8.0'
+    implementation group: 'org.hamcrest', name: 'hamcrest-all', version: '1.3'
+
+}
+
+test {
+    useJUnit {
+        include "**/*";
+        gradle.startParameter.continueOnFailure = true
+        testLogging.showStandardStreams = true
+        systemProperties System.getProperties()
+        systemProperty "cucumber.filter.tags", System.getProperty("cucumber.filter.tags")
+    }
+}
